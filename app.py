@@ -19,6 +19,9 @@ app.config.from_object(Config)
 db.init_app(app)
 migrate = Migrate(app, db)
 
+from pos_api import pos_api
+app.register_blueprint(pos_api)
+
 try:
     from sqlalchemy import text as _sqltext2
     with app.app_context():
