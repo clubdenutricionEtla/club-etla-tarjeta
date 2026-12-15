@@ -175,7 +175,7 @@
 
             <form id="registerForm" method="POST" action="/register">
                 <div class="input-group">
-                    <input type="text" id="name" name="name" placeholder="Nombre completo" required />
+                    <input type="text" id="name" name="name" placeholder="Nombre completo" value="{{ prefill_name if prefill_name else '' }}" required />
                     <span class="input-icon">👤</span>
                 </div>
 
