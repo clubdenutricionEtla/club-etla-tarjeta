@@ -170,6 +170,7 @@ def login():
 def register():
     ref_code = request.args.get('ref')
     phone = request.args.get('phone', '')
+    prefill_name = (request.args.get('name', '') or '')[:80]
 
     if request.method == 'POST':
         name = request.form.get('name')
@@ -236,7 +237,7 @@ def register():
             print(f"❌ Error: {e}")
             return jsonify({'error': str(e)}), 500
 
-    return render_template('register.html', ref_code=ref_code, phone=phone)
+    return render_template('register.html', ref_code=ref_code, phone=phone, prefill_name=prefill_name)
 
 @app.route('/card')
 def card():
