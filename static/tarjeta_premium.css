@@ -75,3 +75,6 @@ body{background-color:#FBF5EC !important;background-image:radial-gradient(110% 5
 /* v3: logo oficial en el frente, con sombra negra tipo humo muy sutil en el contorno */
 #cardWrapper .v6 .v6-main img.v6-logo{display:block !important;max-width:78% !important;margin:0 auto 4px !important;filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 1px 4px rgba(0,0,0,.30)) drop-shadow(0 4px 12px rgba(0,0,0,.14)) !important}
 #cardWrapper .v6 .v6-main .v6-logo+.v6-title{margin-top:8px !important}
+
+/* v3.1: reverso con el mismo logo y sombra humo que el frente */
+#cardWrapper .v6 .v6-backcard img.v6-logo{filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 1px 4px rgba(0,0,0,.30)) drop-shadow(0 4px 12px rgba(0,0,0,.14)) !important}
