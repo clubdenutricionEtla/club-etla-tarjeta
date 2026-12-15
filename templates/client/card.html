@@ -1191,7 +1191,7 @@
 </style>
     <link rel="stylesheet" href="/static/fonts.css" />
 <link rel="stylesheet" href="/static/tarjeta_v6.css?v=4" />
-<link rel="stylesheet" href="/static/tarjeta_premium.css?v=4" />
+<link rel="stylesheet" href="/static/tarjeta_premium.css?v=5" />
 </head>
 <body>
 <div class="etla-holo-layer" aria-hidden="true"></div>
@@ -1338,6 +1338,7 @@
             <div class="premium-card" style="min-height:auto; padding: 12px;">
                 {% if products %}
                 <div class="story-container" id="storyContainer">
+                    <img class="story-logo" src="/static/images/logo-club-etla.png" alt="Club de Nutrición Etla">
                     <div class="story-progress" id="storyProgress">
                         {% for p in products %}
                         <div class="segment"><div class="fill"></div></div>
@@ -2021,12 +2022,14 @@ body {
         // ============================================================
         // NAVEGACIÓN INFERIOR
         // ============================================================
+        function setNavH() { var n = document.querySelector('.bottom-nav'); if (n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px'); }
+        window.addEventListener('resize', setNavH); window.addEventListener('load', setNavH);
         function switchView(viewName) {
             document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
             document.getElementById('view-' + viewName).classList.add('active');
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.querySelector('.nav-btn[data-view="' + viewName + '"]').classList.add('active');
-            window.scrollTo(0, 0);
+            window.scrollTo(0, 0); setNavH();
         }
 
         // ============================================================

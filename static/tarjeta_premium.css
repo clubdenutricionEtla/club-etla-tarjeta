@@ -78,3 +78,15 @@ body{background-color:#FBF5EC !important;background-image:radial-gradient(110% 5
 
 /* v3.1: reverso con el mismo logo y sombra humo que el frente */
 #cardWrapper .v6 .v6-backcard img.v6-logo{filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 1px 4px rgba(0,0,0,.30)) drop-shadow(0 4px 12px rgba(0,0,0,.14)) !important}
+
+/* v4: catalogo a pantalla completa (ancho y alto), logo pequeno encima sin empujar las imagenes */
+#view-catalogo .premium-header{display:none !important}
+#view-catalogo .container{padding:0 !important;max-width:none !important}
+#view-catalogo .premium-card{padding:0 !important;margin:0 !important;background:none !important;border:none !important;box-shadow:none !important;min-height:0 !important}
+#view-catalogo .story-container{position:fixed !important;top:0;left:0;right:0;bottom:var(--nav-h,76px);width:auto !important;max-width:none !important;height:auto !important;aspect-ratio:auto !important;margin:0 !important;border-radius:0 !important;box-shadow:none !important;z-index:50}
+#view-catalogo .story-slide img{width:100%;height:100%;object-fit:cover}
+#view-catalogo .story-progress{top:max(8px,env(safe-area-inset-top)) !important}
+#view-catalogo .story-logo{position:absolute;z-index:6;top:calc(max(8px,env(safe-area-inset-top)) + 14px);left:12px;width:92px;height:auto;pointer-events:none;filter:drop-shadow(0 0 1px rgba(0,0,0,.6)) drop-shadow(0 1px 4px rgba(0,0,0,.4)) drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.story-logo{display:none}#view-catalogo .story-logo{display:block}
+#view-catalogo,#view-catalogo .container,#view-catalogo .premium-card{animation:none !important;transform:none !important;filter:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;overflow:visible !important;perspective:none !important}
+#view-catalogo .premium-card::before,#view-catalogo .premium-card::after{display:none !important}
