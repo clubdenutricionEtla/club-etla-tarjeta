@@ -90,3 +90,4 @@ body{background-color:#FBF5EC !important;background-image:radial-gradient(110% 5
 .story-logo{display:none}#view-catalogo .story-logo{display:block}
 #view-catalogo,#view-catalogo .container,#view-catalogo .premium-card{animation:none !important;transform:none !important;filter:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;overflow:visible !important;perspective:none !important}
 #view-catalogo .premium-card::before,#view-catalogo .premium-card::after{display:none !important}
+#view-catalogo .story-container{touch-action:pan-y;-webkit-user-select:none;user-select:none}
