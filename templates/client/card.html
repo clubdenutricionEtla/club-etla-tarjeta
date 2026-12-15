@@ -1191,7 +1191,7 @@
 </style>
     <link rel="stylesheet" href="/static/fonts.css" />
 <link rel="stylesheet" href="/static/tarjeta_v6.css?v=4" />
-<link rel="stylesheet" href="/static/tarjeta_premium.css?v=1" />
+<link rel="stylesheet" href="/static/tarjeta_premium.css?v=6" />
 </head>
 <body>
 <div class="etla-holo-layer" aria-hidden="true"></div>
@@ -1338,6 +1338,7 @@
             <div class="premium-card" style="min-height:auto; padding: 12px;">
                 {% if products %}
                 <div class="story-container" id="storyContainer">
+                    <img class="story-logo" src="/static/images/logo-club-etla.png" alt="Club de Nutrición Etla">
                     <div class="story-progress" id="storyProgress">
                         {% for p in products %}
                         <div class="segment"><div class="fill"></div></div>
@@ -1357,8 +1358,8 @@
                         </div>
                     </div>
                     {% endfor %}
-                    <div class="story-tap-zone left" onclick="prevStory()"></div>
-                    <div class="story-tap-zone right" onclick="nextStory()"></div>
+                    <div class="story-tap-zone left" onclick="tapStory(-1)"></div>
+                    <div class="story-tap-zone right" onclick="tapStory(1)"></div>
                 </div>
                 {% else %}
                 <div class="catalogo-empty">🛍️ Muy pronto verás aquí nuestros productos</div>
@@ -2021,12 +2022,15 @@ body {
         // ============================================================
         // NAVEGACIÓN INFERIOR
         // ============================================================
+        function setNavH() { var n = document.querySelector('.bottom-nav'); if (n) document.documentElement.style.setProperty('--nav-h', n.offsetHeight + 'px'); }
+        window.addEventListener('resize', setNavH); window.addEventListener('load', setNavH);
         function switchView(viewName) {
             document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
             document.getElementById('view-' + viewName).classList.add('active');
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             document.querySelector('.nav-btn[data-view="' + viewName + '"]').classList.add('active');
-            window.scrollTo(0, 0);
+            window.scrollTo(0, 0); setNavH();
+            if (typeof storiesResume === 'function') { viewName === 'catalogo' ? storiesResume() : storiesPause(); }
         }
 
         // ============================================================
@@ -2072,7 +2076,26 @@ body {
             if (storyCount === 0) return;
             showStory((storyIndex - 1 + storyCount) % storyCount);
         }
-        if (storyCount > 0) showStory(0);
+        // Toques a los lados y deslizar con el dedo (se ignora el toque que sigue a un deslizamiento)
+        let storySwipedAt = 0;
+        function tapStory(dir) { if (Date.now() - storySwipedAt < 400) return; dir > 0 ? nextStory() : prevStory(); }
+        (function () {
+            const box = document.getElementById('storyContainer'); if (!box) return;
+            let x0 = null, y0 = 0;
+            box.addEventListener('touchstart', function (e) { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+            box.addEventListener('touchend', function (e) {
+                if (x0 === null) return; const t = e.changedTouches[0]; const dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { storySwipedAt = Date.now(); dx < 0 ? nextStory() : prevStory(); }
+            }, { passive: true });
+        })();
+        // Avanzan solas y vuelven a empezar; solo corren mientras se ve el catálogo
+        function storiesPause() { clearTimeout(storyTimer); }
+        function storiesResume() { if (storyCount > 0) showStory(storyIndex); }
+        if (storyCount > 0) { showStory(0); storiesPause(); }
+        document.addEventListener('visibilitychange', function () {
+            const cat = document.getElementById('view-catalogo');
+            if (document.hidden) storiesPause(); else if (cat && cat.classList.contains('active')) storiesResume();
+        });
         // ============================================================
         // CONFIGURACIÓN DE SUPABASE
         // ============================================================
