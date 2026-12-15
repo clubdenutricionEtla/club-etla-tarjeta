@@ -46,3 +46,30 @@ body{background-color:#FDFAF5 !important;background-image:radial-gradient(120% 5
 #cardWrapper .v6 .v6-hours,#cardWrapper .v6 .v6-wa,#cardWrapper .v6 .v6-soc{border-color:rgba(201,150,43,.45) !important}
 #cardWrapper .v6 .v6-follow{background:linear-gradient(180deg,#5F9E48,var(--p-verde2)) !important;color:#fff !important}
 @media (prefers-reduced-motion:reduce){#cardWrapper .v6 .v6-dark::after,#cardWrapper .v6 .vaso::after{animation:none !important}}
+
+/* ===== v2: paleta del flyer (vino, verde oscuro, amarillo, perla) con textos en degradado ===== */
+:root{--vino1:#7E0C28;--vino2:#B5123E;--vino3:#D6204F;--verdeO:#0F4A22;--amarillo:#F6C324}
+body{background-color:#FBF5EC !important;background-image:radial-gradient(110% 50% at 0% 0%,rgba(214,32,79,.10),transparent 62%),radial-gradient(100% 50% at 100% 14%,rgba(246,195,36,.14),transparent 60%),radial-gradient(90% 40% at 50% 100%,rgba(15,74,34,.07),transparent 70%) !important}
+/* textos con degradado que se desvanece */
+#cardWrapper .v6 .v6-name,#cardWrapper .v6 .v6-main::before,#cardWrapper .v6 .vasos-section::before,#cardWrapper .v6 .reward-card .label,#cardWrapper .v6 .v6-q1,#cardWrapper .v6 .v6-formula{background:linear-gradient(90deg,var(--verdeO) 0%,#2F6B2A 38%,var(--vino2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent !important}
+#cardWrapper .v6 .v6-hi,#cardWrapper .v6 .front-phrase,#cardWrapper .v6 .v6-q2,#cardWrapper .v6 .v6-slogan{background:linear-gradient(90deg,var(--vino1) 0%,var(--vino3) 55%,#E88AA3 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent !important}
+/* "TARJETA DIGITAL" en pastilla vino como el flyer */
+#cardWrapper .v6 .v6-title{display:inline-block;padding:7px 26px;border-radius:999px;background:linear-gradient(180deg,var(--vino3),var(--vino1)) !important;color:#fff !important;-webkit-text-fill-color:#fff;font-style:italic;font-weight:900;letter-spacing:.8px;box-shadow:0 6px 14px rgba(126,12,40,.35)}
+#cardWrapper .v6 .v6-sub{color:var(--verdeO) !important;font-weight:600 !important}
+/* boton amarillo "ESCANEA" como el flyer */
+#cardWrapper .v6 .v6-scan{color:var(--verdeO) !important;background-image:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%),linear-gradient(180deg,#FFE066,var(--amarillo) 55%,#D9A20E) !important;box-shadow:0 6px 14px rgba(217,162,14,.4)}
+/* QR con marco vino */
+#cardWrapper .v6 .v6-main .qr-wrapper{background:linear-gradient(135deg,var(--vino3),var(--vino1)) !important;box-shadow:0 8px 18px rgba(126,12,40,.3) !important}
+/* etiquetas y botones */
+#cardWrapper .v6 .v6-tier{background:linear-gradient(180deg,var(--vino3),var(--vino1)) !important;color:#fff !important}
+#cardWrapper .v6 .v6-active{background:#FFF1F4 !important;color:var(--vino2) !important;border-color:var(--vino3) !important}
+#cardWrapper .v6 .v6-avatar{background:linear-gradient(180deg,var(--vino3),var(--vino1)) !important;color:#fff !important}
+#cardWrapper .v6 .v6-follow{background:linear-gradient(180deg,var(--vino3),var(--vino1)) !important;box-shadow:0 4px 10px rgba(126,12,40,.3)}
+#cardWrapper .v6 .v6-ic{color:var(--vino2) !important}
+#cardWrapper .v6 .progress-text .count{color:var(--vino2) !important}
+#cardWrapper .v6 .back-birthday{color:var(--vino2) !important}
+#view-inicio .premium-header .tag{background:linear-gradient(180deg,var(--vino3),var(--vino1)) !important;color:#fff !important;border:none !important}
+#cardWrapper .v6 .v6-dark{box-shadow:0 0 0 1.5px var(--p-oro2),0 18px 38px rgba(126,12,40,.16) !important}
+#cardWrapper .v6 .reward-card{background-color:#FFF4F6 !important;border-color:rgba(214,32,79,.45) !important}
+/* LOGO: sombra marcada alrededor para que se lea sobre fondo claro (la imagen no se toca) */
+#cardWrapper .v6 .v6-backcard img.v6-logo{filter:drop-shadow(0 0 1.5px rgba(15,74,34,.95)) drop-shadow(0 2px 3px rgba(15,74,34,.75)) drop-shadow(0 0 8px rgba(15,74,34,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.28)) !important}
