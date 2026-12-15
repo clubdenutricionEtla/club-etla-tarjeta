@@ -1,0 +1,48 @@
+/* Tarjeta premium clara: perla + dorado brillante + verde Etla (reemplaza lo oscuro de v6) */
+:root{--p-oro1:#F3D98B;--p-oro2:#C9962B;--p-oro3:#8A6212;--p-verde:#4F8A3B;--p-verde2:#2F6B2A;--p-tinta:#2A2A26}
+@keyframes pBrillo{0%,55%{transform:translateX(-140%) rotate(12deg)}100%{transform:translateX(420%) rotate(12deg)}}
+@keyframes pEstrella{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(201,150,43,.6))}50%{transform:scale(1.12);filter:drop-shadow(0 0 7px rgba(243,217,139,1))}}
+html,body{color-scheme:only light}
+body{background-color:#FDFAF5 !important;background-image:radial-gradient(120% 55% at 0% 0%,#F7E6E6,transparent 62%),radial-gradient(100% 55% at 100% 12%,#E9E8F4,transparent 62%),radial-gradient(90% 40% at 50% 100%,#F4EBD3,transparent 70%) !important}
+.etla-holo-layer{display:none !important}
+/* cinta fija */
+#view-inicio .premium-header .tag{background:linear-gradient(90deg,#fff,#FBF1D4,#fff) !important;border:1px solid rgba(201,150,43,.4) !important;color:#6b4a0a !important;box-shadow:0 4px 12px rgba(120,90,30,.12) !important}
+/* saludo */
+#cardWrapper .v6 .v6-avatar{background:linear-gradient(135deg,var(--p-oro1),var(--p-oro2)) !important;border:none !important;color:#4a3406 !important}
+#cardWrapper .v6 .v6-hi{color:var(--p-oro3) !important}
+#cardWrapper .v6 .v6-name{color:var(--p-tinta) !important}
+/* tarjeta: frente y reverso claros con borde dorado y destello */
+#cardWrapper .v6 .v6-dark{background-color:#fff !important;background-image:linear-gradient(145deg,#fff 0%,#FFF8E6 48%,#fff 100%) !important;color:var(--p-tinta) !important;border-radius:26px !important;box-shadow:0 0 0 1.5px var(--p-oro2),0 18px 38px rgba(120,90,30,.18) !important}
+#cardWrapper .v6 .v6-dark::after{content:"";position:absolute;top:-30%;left:0;width:34%;height:160%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);animation:pBrillo 6.5s ease-in-out infinite;pointer-events:none}
+/* frente: marca en texto (el logo blanco va en el reverso) */
+#cardWrapper .v6 .v6-main img.v6-logo{display:none !important}
+#cardWrapper .v6 .v6-main::before{content:"Club de Nutrición Etla";display:block;font-weight:800;font-size:17px;letter-spacing:.3px;color:var(--p-verde2);margin-bottom:2px}
+#cardWrapper .v6 .v6-title{color:var(--p-tinta) !important;margin-top:6px !important}
+#cardWrapper .v6 .v6-sub{color:#7B766C !important}
+#cardWrapper .v6 .qr-hint{color:#7B766C !important}
+#cardWrapper .v6 .v6-active{color:var(--p-oro3) !important;border-color:var(--p-oro2) !important;background:#FFF6DA}
+#cardWrapper .v6 .v6-tier{background:linear-gradient(135deg,var(--p-oro1),var(--p-oro2)) !important;color:#4a3406 !important}
+/* visitas: panel y estrellas bien visibles */
+#cardWrapper .v6 .vasos-section{background:linear-gradient(180deg,#fff,#FFFAEC) !important;border:1px solid rgba(201,150,43,.55) !important;box-shadow:0 10px 26px rgba(120,90,30,.12) !important}
+#cardWrapper .v6 .vasos-section::before{color:var(--p-tinta) !important}
+#cardWrapper .v6 .front-phrase{color:var(--p-oro3) !important}
+#cardWrapper .v6 .vasos-grid{gap:10px 0 !important}
+#cardWrapper .v6 .vasos-grid .vaso,#cardWrapper .v6 .vasos-grid .vaso.destapado,#cardWrapper .v6 .vasos-grid .vaso.cubierto,#cardWrapper .v6 .vasos-grid .vaso.trofeo,#cardWrapper .v6 .vasos-grid .vaso.trofeo-bloqueado{height:46px !important;min-height:46px !important;background:none !important;background-image:none !important;box-shadow:none !important;border:none !important;display:flex !important;align-items:center;justify-content:center;overflow:visible !important;padding:0 !important}
+#cardWrapper .v6 .vaso::after{width:42px;height:42px;line-height:42px !important;border-radius:50%;font-size:22px !important;text-align:center;box-sizing:border-box;content:"☆";color:var(--p-oro2) !important;background:#FFFDF6;border:1.5px dashed rgba(201,150,43,.75);display:block !important}
+#cardWrapper .v6 .vaso.destapado::after{content:"★";color:#fff !important;border:none;background:radial-gradient(circle at 32% 26%,#FBE9A6,var(--p-oro2) 62%,var(--p-oro3));box-shadow:0 4px 10px rgba(138,98,18,.35),inset 0 0 0 1.5px rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(90,60,5,.55);animation:pEstrella 2.6s ease-in-out infinite !important}
+#cardWrapper .v6 .vaso.trofeo::after{content:"🏆";font-size:22px !important;background:radial-gradient(circle at 32% 26%,#FBE9A6,var(--p-oro2) 70%);border:none;box-shadow:0 4px 12px rgba(138,98,18,.4);animation:pEstrella 2.6s ease-in-out infinite !important}
+#cardWrapper .v6 .vaso.trofeo-bloqueado::after{content:"🏆";font-size:20px !important;opacity:.8;border-style:dashed}
+#cardWrapper .v6 .progress-text{color:#5a554a !important}
+#cardWrapper .v6 .progress-text .count{color:var(--p-verde2) !important}
+#cardWrapper .v6 .reward-card{background-color:#FFF8E4 !important;border:1px solid rgba(201,150,43,.6) !important}
+#cardWrapper .v6 .reward-card .value{color:#6b5a2a !important}
+/* reverso claro (el logo blanco se resalta con una sombra verde suave, sin tocar la imagen) */
+#cardWrapper .v6 .v6-backcard img.v6-logo{filter:drop-shadow(0 1px 1.5px rgba(47,107,42,.85)) drop-shadow(0 0 3px rgba(47,107,42,.7)) drop-shadow(0 0 10px rgba(47,107,42,.35))}
+#cardWrapper .v6 .v6-q1,#cardWrapper .v6 .v6-enc,#cardWrapper .v6 .v6-row,#cardWrapper .v6 .v6-soc a{color:var(--p-tinta) !important}
+#cardWrapper .v6 .v6-q2,#cardWrapper .v6 .v6-slogan{color:var(--p-oro3) !important}
+#cardWrapper .v6 .v6-formula,#cardWrapper .v6 .back-birthday{color:var(--p-verde2) !important}
+#cardWrapper .v6 .v6-ic{color:var(--p-verde) !important}
+#cardWrapper .v6 .v6-txt small,#cardWrapper .v6 .v6-soc small,#cardWrapper .v6 .back-flip-hint{color:#7B766C !important}
+#cardWrapper .v6 .v6-hours,#cardWrapper .v6 .v6-wa,#cardWrapper .v6 .v6-soc{border-color:rgba(201,150,43,.45) !important}
+#cardWrapper .v6 .v6-follow{background:linear-gradient(180deg,#5F9E48,var(--p-verde2)) !important;color:#fff !important}
+@media (prefers-reduced-motion:reduce){#cardWrapper .v6 .v6-dark::after,#cardWrapper .v6 .vaso::after{animation:none !important}}
