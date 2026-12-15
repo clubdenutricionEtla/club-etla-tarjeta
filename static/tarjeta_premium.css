@@ -15,8 +15,6 @@ body{background-color:#FDFAF5 !important;background-image:radial-gradient(120% 5
 #cardWrapper .v6 .v6-dark{background-color:#fff !important;background-image:linear-gradient(145deg,#fff 0%,#FFF8E6 48%,#fff 100%) !important;color:var(--p-tinta) !important;border-radius:26px !important;box-shadow:0 0 0 1.5px var(--p-oro2),0 18px 38px rgba(120,90,30,.18) !important}
 #cardWrapper .v6 .v6-dark::after{content:"";position:absolute;top:-30%;left:0;width:34%;height:160%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);animation:pBrillo 6.5s ease-in-out infinite;pointer-events:none}
 /* frente: marca en texto (el logo blanco va en el reverso) */
-#cardWrapper .v6 .v6-main img.v6-logo{display:none !important}
-#cardWrapper .v6 .v6-main::before{content:"Club de Nutrición Etla";display:block;font-weight:800;font-size:17px;letter-spacing:.3px;color:var(--p-verde2);margin-bottom:2px}
 #cardWrapper .v6 .v6-title{color:var(--p-tinta) !important;margin-top:6px !important}
 #cardWrapper .v6 .v6-sub{color:#7B766C !important}
 #cardWrapper .v6 .qr-hint{color:#7B766C !important}
@@ -73,3 +71,7 @@ body{background-color:#FBF5EC !important;background-image:radial-gradient(110% 5
 #cardWrapper .v6 .reward-card{background-color:#FFF4F6 !important;border-color:rgba(214,32,79,.45) !important}
 /* LOGO: sombra marcada alrededor para que se lea sobre fondo claro (la imagen no se toca) */
 #cardWrapper .v6 .v6-backcard img.v6-logo{filter:drop-shadow(0 0 1.5px rgba(15,74,34,.95)) drop-shadow(0 2px 3px rgba(15,74,34,.75)) drop-shadow(0 0 8px rgba(15,74,34,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.28)) !important}
+
+/* v3: logo oficial en el frente, con sombra negra tipo humo muy sutil en el contorno */
+#cardWrapper .v6 .v6-main img.v6-logo{display:block !important;max-width:78% !important;margin:0 auto 4px !important;filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 1px 4px rgba(0,0,0,.30)) drop-shadow(0 4px 12px rgba(0,0,0,.14)) !important}
+#cardWrapper .v6 .v6-main .v6-logo+.v6-title{margin-top:8px !important}
